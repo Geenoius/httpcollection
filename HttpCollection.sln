@@ -1,0 +1,36 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11222.15 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HttpCollection", "HttpCollection.csproj", "{5B85B3AF-4E61-4D16-88C3-A65454594A89}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{1E1EBF68-B376-41F8-B1AE-315F32F962CA}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		global.json = global.json
+		LICENSE = LICENSE
+		README.en.md = README.en.md
+		README.md = README.md
+		目录结构.txt = 目录结构.txt
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5B85B3AF-4E61-4D16-88C3-A65454594A89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B85B3AF-4E61-4D16-88C3-A65454594A89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B85B3AF-4E61-4D16-88C3-A65454594A89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B85B3AF-4E61-4D16-88C3-A65454594A89}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8788AC00-FD39-4CF1-A49A-9B274AB165C6}
+	EndGlobalSection
+EndGlobal

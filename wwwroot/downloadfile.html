@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <script>
+        // 从URL中提取文件名
+   function getFileNameFromUrl(url) {
+       try {
+           const pathname = new URL(url).pathname;
+           const fileName =decodeURIComponent( pathname.substring(pathname.lastIndexOf('/') + 1));
+           return fileName || 'download';
+       } catch {
+           return 'download';
+       }
+   }
+
+   // 从Content-Disposition响应头中提取文件名
+   function getFileNameFromHeader(contentDisposition) {
+       if (!contentDisposition) return null;
+       // 优先匹配 filename*=UTF-8''xxx 格式（RFC 5987）
+       const utf8Match = contentDisposition.match(/filename\*=(?:UTF-8|utf-8)''(.+?)(?:;|$)/i);
+       if (utf8Match) {
+           return decodeURIComponent(utf8Match[1]);
+       }
+       // 匹配 filename="xxx" 或 filename=xxx 格式
+       const basicMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
+       if (basicMatch) {
+           return decodeURIComponent(basicMatch[1].trim());
+       }
+       return null;
+   }
+
+   // 兼容全浏览器下载方法
+   function downloadFile(url) {
+       // 先从URL提取默认文件名
+       let fileName = getFileNameFromUrl(url);
+
+       // 1. 现代浏览器：fetch + Blob 强制下载
+       fetch(url)
+           .then(res => {
+               // 检查HTTP状态，404/500等错误不走blob分支
+               if (!res.ok) {
+                   throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+               }
+               // 尝试从响应头Content-Disposition获取文件名（优先级最高）
+               const disposition = res.headers.get('Content-Disposition');
+               const headerName = getFileNameFromHeader(disposition);
+               if (headerName) {
+                   fileName = headerName;
+               }
+               return res.blob();
+           })
+           .then(blob => {
+               // 兼容IE11
+               if (window.navigator.msSaveOrOpenBlob) {
+                   window.navigator.msSaveOrOpenBlob(blob, fileName);
+               } else {
+                   const a = document.createElement('a');
+                   const href = URL.createObjectURL(blob);
+                   a.href = href;
+                   a.download = fileName;
+                   document.body.appendChild(a);
+                   a.click();
+                   // 释放内存
+                   document.body.removeChild(a);
+                   URL.revokeObjectURL(href);
+               }
+           })
+           .catch(err => {
+               // 2. 兜底方案：尝试同源 <a> 标签直接下载
+               try {
+                   const a = document.createElement('a');
+                   a.href = url;
+                   a.download = fileName;
+                   a.style.display = 'none';
+                   document.body.appendChild(a);
+                   a.click();
+                   document.body.removeChild(a);
+               } catch (e) {
+                   // 3. 最终兜底：跨域场景下 window.open
+                   //    依赖服务端设置 Content-Disposition 响应头
+                   window.open(url, '_blank');
+               }
+           });
+   }
+    </script>
+</body>
+</html>
